@@ -219,5 +219,58 @@
   </footer>
 
   <script src="script.js"></script>
+<script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://fqasljkbfmnxhwofvqhx.supabase.co";
+  const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZxYXNsamtiZm1ueGh3b2Z2cWh4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc1MDQwMTAsImV4cCI6MjExMzA4MDAxMH0.Bwh538OgSjTao7BN3I__JvBm4k5C6OISAXA-sX_KLqQ";
+  const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+  const form = document.getElementById("bookingForm");
+  const statusEl = document.getElementById("bookingStatus");
+
+  if (form) {
+    // Capture-phase listener ensures our Supabase insert runs cleanly even if older inline scripts exist
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const projectType = document.getElementById("projectType")?.value || "";
+      const shootDate = document.getElementById("shootDate")?.value || "";
+      const shootLocation = document.getElementById("shootLocation")?.value.trim() || "";
+      const clientContact = document.getElementById("clientContact")?.value.trim() || "";
+      const projectBrief = document.getElementById("projectBrief")?.value.trim() || "";
+
+      const emailMatch = clientContact.match(/[^\s@]+@[^\s@]+\.[^\s@]+/);
+      const email = emailMatch ? emailMatch[0] : "no-email-provided@inquiry.local";
+      const name = clientContact || "Website Inquiry";
+
+      const details = [
+        `Project Type: ${projectType}`,
+        `Target Date: ${shootDate}`,
+        `Location: ${shootLocation}`,
+        projectBrief ? `Brief: ${projectBrief}` : ""
+      ].filter(Boolean).join(" | ");
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (statusEl) statusEl.textContent = "Sending inquiry...";
+
+      const { error } = await supabase
+        .from("inquiries")
+        .insert([{ name, email, phone: null, details }]);
+
+      if (submitBtn) submitBtn.disabled = false;
+
+      if (error) {
+        console.error("Supabase insert error:", error);
+        if (statusEl) statusEl.textContent = "Error sending inquiry. Please try again.";
+      } else {
+        if (statusEl) statusEl.textContent = "Inquiry sent! We will get back to you soon.";
+        form.reset();
+      }
+    }, true);
+  }
+</script>
 </body>
 </html>
