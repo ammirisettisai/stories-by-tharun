@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Login</title>
+</head>
+<body>
+  <main id="authView">
+    <h1>Admin Sign In</h1>
+    <form id="loginForm">
+      <label for="adminEmail">Email</label>
+      <input id="adminEmail" type="email" required />
+
+      <label for="adminPassword">Password</label>
+      <input id="adminPassword" type="password" required />
+
+      <button type="submit">Sign In</button>
+    </form>
+    <p id="loginStatus"></p>
+  </main>
+
+  <section id="dashboardView" hidden>
+    <h2>Submissions &amp; Management</h2>
+    <button id="logoutBtn" type="button">Sign Out</button>
+    <div id="adminContent"></div>
+  </section>
+
+  <script>
+    const loginForm = document.getElementById("loginForm");
+    const loginStatus = document.getElementById("loginStatus");
+    const authView = document.getElementById("authView");
+    const dashboardView = document.getElementById("dashboardView");
+    const logoutBtn = document.getElementById("logoutBtn");
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim();
+      const password = document.getElementById("adminPassword").value;
+      loginStatus.textContent = "Connect Firebase or Supabase auth to sign in securely.";
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      dashboardView.hidden = true;
+      authView.hidden = false;
+      loginStatus.textContent = "Signed out.";
+    });
+  </script>
+</body>
+</html>
