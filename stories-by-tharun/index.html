@@ -1,223 +1,98 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stories by Tharun | Cinema, Stills &amp; RAW Motion</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css" />
+  <title>Stories by Tharun</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: #0b0b0d; color: #f5f5f7; line-height: 1.5; }
+    header { display: flex; justify-content: space-between; align-items: center; padding: 18px 28px; border-bottom: 1px solid #232329; background: #111115; }
+    header a { color: #f5f5f7; text-decoration: none; font-size: 0.95rem; }
+    .brand { font-weight: 700; letter-spacing: 0.04em; }
+    main { max-width: 720px; margin: 48px auto; padding: 0 20px; }
+    .card { background: #14141a; border: 1px solid #26262e; border-radius: 12px; padding: 28px; }
+    h1 { margin-top: 0; font-size: 1.8rem; }
+    .field { margin-bottom: 16px; }
+    label { display: block; margin-bottom: 6px; font-size: 0.9rem; color: #d4d4dc; }
+    input, textarea { width: 100%; padding: 11px 13px; border-radius: 8px; border: 1px solid #32323d; background: #0c0c10; color: #ffffff; font-size: 0.95rem; font-family: inherit; }
+    input:focus, textarea:focus { outline: none; border-color: #e11d48; }
+    textarea { min-height: 110px; resize: vertical; }
+    button { background: #e11d48; color: #ffffff; border: none; border-radius: 8px; padding: 12px 20px; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
+    button:hover { background: #be123c; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    #formStatus { margin-top: 14px; min-height: 22px; font-size: 0.92rem; color: #e4e4e7; }
+  </style>
 </head>
 <body>
-  <div class="film-grain" aria-hidden="true"></div>
-
-  <!-- 1. Mechanical Camera Aperture / Iris Preloader -->
-  <div class="aperture-preloader" id="aperturePreloader" role="dialog" aria-label="Opening camera iris transition">
-    <div class="iris-ring" id="irisRing">
-      <div class="focus-reticle">THARUN</div>
-    </div>
-    <div class="preloader-hud">
-      <div class="preloader-top">
-        <span><span class="rec-dot"></span>REC ●</span>
-        <button type="button" class="skip-intro-btn" id="skipIntroBtn">Skip Intro [ESC]</button>
-      </div>
-      <div class="preloader-bottom">
-        <span>4K RAW</span>
-        <span>f/1.4 • 1/250s</span>
-      </div>
-    </div>
-  </div>
-
-  <!-- 2. Sticky Camera-Dial Header -->
-  <header class="dial-header">
-    <div class="dial-inner">
-      <a href="#top" class="brand-wordmark">Stories by Tharun</a>
-
-      <div class="camera-dial" role="group" aria-label="Portfolio filter dial">
-        <button type="button" class="dial-btn active" data-filter="all">ALL</button>
-        <button type="button" class="dial-btn" data-filter="stills">STILLS</button>
-        <button type="button" class="dial-btn" data-filter="raw">RAW MOTION</button>
-      </div>
-
-      <div class="header-right">
-        <button type="button" class="shutter-toggle" id="shutterToggle" aria-pressed="false">SHUTTER: OFF</button>
-        <a href="#booking" class="book-cta">BOOK / INQUIRE</a>
-      </div>
-    </div>
+  <header>
+    <a class="brand" href="/">Stories by Tharun</a>
+    <nav><a href="/admin.html">Admin</a></nav>
   </header>
 
-  <!-- 3. Hero Section -->
-  <section class="hero" id="top">
-    <div class="hero-bg-layer" id="heroBg"></div>
-    <div class="hero-hud-bar">
-      <span><span class="rec-dot"></span>REC ● LOG-C4</span>
-      <span id="heroTimecode">00:00:14:08</span>
-      <span>24.00 FPS • 35MM</span>
-    </div>
-    <div class="hero-content">
-      <div class="hero-kicker">Stories by Tharun • Darkroom &amp; RAW Motion Archive</div>
-      <h1>Unfiltered Light, <em>Told in RAW</em></h1>
-      <p class="hero-sub">Editorial still frames and unedited cinema captures—scrubber-ready timelines, Log-to-grade comparisons, and tactile darkroom craft.</p>
-      <div class="hero-actions">
-        <a href="#raw-vault" class="btn-darkroom primary">Watch Raw Clips</a>
-        <a href="#contact-sheet" class="btn-darkroom">View Stills</a>
-      </div>
-    </div>
-  </section>
+  <main>
+    <section class="card">
+      <h1>Book a Shoot or Send an Inquiry</h1>
+      <p>Share your project details below and they will be saved directly for review.</p>
 
-  <!-- 4. The RAW Video Vault -->
-  <section id="raw-vault" data-section-type="raw">
-    <div class="section-head">
-      <div>
-        <div class="mono-meta">NLE Log &amp; Uncompressed Reels</div>
-        <h2 class="section-title">The RAW Video Vault</h2>
-      </div>
-      <div class="mono-meta">Hover scrub or click to compare RAW vs. Graded</div>
-    </div>
-    <div class="raw-grid" id="rawGrid"></div>
-  </section>
-
-  <!-- 5. Editorial Photography Contact Sheet -->
-  <section id="contact-sheet" data-section-type="stills">
-    <div class="section-head">
-      <div>
-        <div class="mono-meta">Selected Frames &amp; Darkroom Proofs</div>
-        <h2 class="section-title">Editorial Contact Sheet</h2>
-      </div>
-      <div class="sheet-toolbar">
-        <button type="button" class="btn-darkroom" id="filmBorderToggle">Film Border: OFF</button>
-      </div>
-    </div>
-    <div class="contact-grid" id="contactGrid"></div>
-  </section>
-
-  <!-- 6. Interactive In the Bag Drawer -->
-  <section id="in-the-bag">
-    <div class="section-head">
-      <div>
-        <div class="mono-meta">Technical Field Kit</div>
-        <h2 class="section-title">In the Bag</h2>
-      </div>
-      <button type="button" class="btn-darkroom" id="toggleGearDrawer">Collapse Specs</button>
-    </div>
-    <div class="gear-panel" id="gearDrawer">
-      <div class="mono-meta">Stories by Tharun — Camera, Optics, Stabilizer &amp; Audio Specs</div>
-      <div class="gear-grid">
-        <article class="gear-card">
-          <div class="gear-cat">Cinema &amp; Stills Body</div>
-          <h3>Full-Frame RAW Cinema Camera</h3>
-          <p>12-bit internal RAW capture, dual-base ISO, and 14+ stops dynamic range for shadow retention.</p>
-        </article>
-        <article class="gear-card">
-          <div class="gear-cat">Prime Glass</div>
-          <h3>35mm f/1.4 &amp; 50mm f/1.2 Primes</h3>
-          <p>Low-flare cinema-mated primes with de-clicked aperture rings and organic focus falloff.</p>
-        </article>
-        <article class="gear-card">
-          <div class="gear-cat">Movement</div>
-          <h3>3-Axis Motorized Gimbal</h3>
-          <p>Smooth low-angle tracking shots, subtle dolly moves, and horizon-locked motion passes.</p>
-        </article>
-        <article class="gear-card">
-          <div class="gear-cat">Sound &amp; Monitoring</div>
-          <h3>32-Bit Float Field Recorder &amp; Reference Monitor</h3>
-          <p>Clip-free ambient room tone capture paired with calibrated waveform and false-color exposure.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- RAW vs Graded Comparison Modal -->
-  <div class="modal-backdrop" id="rawModal" aria-hidden="true">
-    <div class="raw-modal" role="dialog" aria-modal="true" aria-labelledby="rawModalTitle">
-      <div class="modal-top-bar">
-        <div>
-          <div class="mono-meta" id="rawModalSpecs"></div>
-          <h3 id="rawModalTitle" class="modal-heading"></h3>
+      <form id="inquiryForm">
+        <div class="field">
+          <label for="name">Your Name</label>
+          <input id="name" name="name" type="text" placeholder="Enter your name" required />
         </div>
-        <div class="modal-controls">
-          <button type="button" class="btn-darkroom" id="speedToggleBtn">Speed: 1.0x</button>
-          <button type="button" class="btn-darkroom" id="closeRawModal">Close [ESC]</button>
+        <div class="field">
+          <label for="email">Email Address</label>
+          <input id="email" name="email" type="email" placeholder="you@example.com" required />
         </div>
-      </div>
-
-      <div class="split-stage" id="splitStage">
-        <img id="gradedCompareImg" class="split-img split-graded" src="" alt="Graded look preview" />
-        <div class="split-raw-wrap" id="rawClipWrap">
-          <img id="rawCompareImg" class="split-img" src="" alt="Flat RAW camera preview" />
+        <div class="field">
+          <label for="phone">Phone Number (Optional)</label>
+          <input id="phone" name="phone" type="tel" placeholder="+1 (555) 234-5678" />
         </div>
-      </div>
-
-      <div class="split-labels">
-        <span>LEFT: FLAT RAW LOG</span>
-        <span>DRAG SLIDER TO COMPARE</span>
-        <span>RIGHT: COLOR GRADED</span>
-      </div>
-      <input type="range" min="0" max="100" value="50" class="split-range" id="splitSlider" aria-label="RAW vs Graded split comparison" />
-    </div>
-  </div>
-
-  <!-- Stills Lightbox Modal -->
-  <div class="modal-backdrop" id="lightboxModal" aria-hidden="true">
-    <div class="lightbox-box" role="dialog" aria-modal="true">
-      <div class="lightbox-top">
-        <span class="mono-meta" id="lightboxExif"></span>
-        <button type="button" class="btn-darkroom" id="closeLightbox">Close [ESC]</button>
-      </div>
-      <img id="lightboxImg" src="" alt="" />
-      <div class="lightbox-nav">
-        <button type="button" class="btn-darkroom" id="prevPhotoBtn">&larr; Prev</button>
-        <button type="button" class="btn-darkroom" id="nextPhotoBtn">Next &rarr;</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- 7. Booking & Raw Licensing Footer -->
-  <footer class="booking-footer" id="booking">
-    <div class="booking-inner">
-      <div class="section-head">
-        <div>
-          <div class="mono-meta">Commission &amp; Footage Licensing</div>
-          <h2 class="section-title">Book Stories by Tharun</h2>
+        <div class="field">
+          <label for="details">Event / Project Details</label>
+          <textarea id="details" name="details" placeholder="Tell us about dates, location, shoot style, or reservation notes..." required></textarea>
         </div>
-        <div class="mono-meta" id="localClock">LOCAL TIME --:--:--</div>
-      </div>
-
-      <form class="booking-form" id="bookingForm">
-        <div>
-          <label for="projectType">Project Type</label>
-          <select id="projectType">
-            <option value="Photography">Photography</option>
-            <option value="Videography">Videography</option>
-            <option value="Raw Footage Licensing">Raw Footage Licensing</option>
-            <option value="Full Production">Full Production</option>
-          </select>
-        </div>
-        <div>
-          <label for="shootDate">Target Shoot Date</label>
-          <input id="shootDate" type="date" required />
-        </div>
-        <div>
-          <label for="shootLocation">Location</label>
-          <input id="shootLocation" type="text" placeholder="City / Studio / Location" required />
-        </div>
-        <div>
-          <label for="clientContact">Name or Email</label>
-          <input id="clientContact" type="text" placeholder="Your name or email" required />
-        </div>
-        <div class="full">
-          <label for="projectBrief">Creative Brief &amp; Deliverables</label>
-          <textarea id="projectBrief" rows="3" placeholder="Share shot list, RAW reel needs, or turnaround notes..."></textarea>
-        </div>
-        <div class="full form-submit-row">
-          <button type="submit" class="btn-darkroom primary">Send Inquiry</button>
-          <span class="mono-meta" id="bookingStatus"></span>
-        </div>
+        <button id="submitBtn" type="submit">Send Inquiry</button>
+        <p id="formStatus" role="status" aria-live="polite"></p>
       </form>
-    </div>
-  </footer>
+    </section>
+  </main>
 
-  <script src="script.js"></script>
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const form = document.getElementById("inquiryForm");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusEl = document.getElementById("formStatus");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const payload = {
+        source: "stories-by-tharun",
+        name: document.getElementById("name").value.trim(),
+        email: document.getElementById("email").value.trim(),
+        phone: document.getElementById("phone").value.trim() || null,
+        details: document.getElementById("details").value.trim()
+      };
+
+      submitBtn.disabled = true;
+      statusEl.textContent = "Sending your inquiry...";
+
+      const { error } = await supabase.from("inquiries").insert(payload);
+
+      submitBtn.disabled = false;
+      if (error) {
+        statusEl.textContent = `Could not send inquiry: ${error.message}`;
+        return;
+      }
+
+      form.reset();
+      statusEl.textContent = "Inquiry sent! We'll get back to you soon.";
+    });
+  </script>
 </body>
 </html>
